@@ -51,7 +51,9 @@ export const StudentAccountEdit: React.FC<StudentAccountEditProps> = ({
         keyof StudentProps,
         StudentDetailValue<StudentProps>
       ][]) {
-        if (['admissionDate', 'dob'].includes(key)) {
+        if (key === 'roll') {
+          setValue('roll', value == null ? '' : String(value));
+        } else if (['admissionDate', 'dob'].includes(key)) {
           setValue(key, typeof value === 'string' ? parseISO(value) : value);
         } else {
           setValue(key, value);
